@@ -13,11 +13,11 @@ import {
   Wallet,
 } from "lucide-react";
 
-import walletAsset from "@/assets/wallet.png.asset.json";
-import frameAsset from "@/assets/frame.png.asset.json";
-import trc20Asset from "@/assets/usdt-trc20.png.asset.json";
-import erc20Asset from "@/assets/usdt-erc20.png.asset.json";
-import bep20Asset from "@/assets/usdt-bep20.png.asset.json";
+import walletAsset from "@/assets/wallet.png";
+import frameAsset from "@/assets/frame.png";
+import trc20Asset from "@/assets/usdt-trc20.png";
+import erc20Asset from "@/assets/usdt-erc20.png";
+import bep20Asset from "@/assets/usdt-bep20.png";
 import { QrScanner } from "@/components/QrScanner";
 import { extractWalletAddress } from "@/lib/wallet-qr";
 
@@ -49,9 +49,9 @@ const NETWORKS = ["TRC20", "ERC20", "BEP20"] as const;
 type Network = (typeof NETWORKS)[number];
 
 const NETWORK_LOGOS: Record<Network, string> = {
-  TRC20: trc20Asset.url,
-  ERC20: erc20Asset.url,
-  BEP20: bep20Asset.url,
+  TRC20: trc20Asset,
+  ERC20: erc20Asset,
+  BEP20: bep20Asset,
 };
 
 const formatUsd = (value: number) => value.toLocaleString("en-US");
@@ -69,7 +69,7 @@ function CryptoWithdrawal() {
     <div className="flex min-h-dvh justify-center bg-[#02061c]">
       <main className="relative flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-[#050a2a] text-white">
         <img
-          src={frameAsset.url}
+          src={frameAsset}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-fill"
@@ -99,7 +99,7 @@ function CryptoWithdrawal() {
           {/* Balance */}
           <section className="mt-3 grid h-[82px] grid-cols-[auto_1px_minmax(0,1fr)] items-center gap-4 rounded-[22px] border border-white/15 bg-[#0a1036] px-5">
             <img
-              src={walletAsset.url}
+              src={walletAsset}
               alt=""
               width={1536}
               height={1024}

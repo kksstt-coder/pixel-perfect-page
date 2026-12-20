@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Bitcoin, Check, ChevronLeft, ChevronRight, Headset } from "lucide-react";
 
-import walletAsset from "@/assets/wallet.png.asset.json";
-import bankAsset from "@/assets/bank.png.asset.json";
-import frameAsset from "@/assets/frame.png.asset.json";
+import walletAsset from "@/assets/wallet.png";
+import bankAsset from "@/assets/bank.png";
+import frameAsset from "@/assets/frame.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,7 +37,7 @@ function Index() {
     <div className="flex min-h-dvh justify-center bg-[#02061c]">
       <main className="relative flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-[#050a2a] text-white">
         <img
-          src={frameAsset.url}
+          src={frameAsset}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-fill"
@@ -63,7 +63,7 @@ function Index() {
           </header>
 
           <img
-            src={walletAsset.url}
+            src={walletAsset}
             alt="Wallet with a gold coin"
             width={1536}
             height={1024}
@@ -85,7 +85,7 @@ function Index() {
               subtitle="Withdraw to your bank account"
               icon={
                 <img
-                  src={bankAsset.url}
+                  src={bankAsset}
                   alt=""
                   width={1536}
                   height={1024}

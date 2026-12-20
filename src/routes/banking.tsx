@@ -15,8 +15,8 @@ import {
   Wallet,
 } from "lucide-react";
 
-import bankAsset from "@/assets/bank.png.asset.json";
-import frameAsset from "@/assets/frame.png.asset.json";
+import bankAsset from "@/assets/bank.png";
+import frameAsset from "@/assets/frame.png";
 
 export const Route = createFileRoute("/banking")({
   head: () => ({
@@ -57,7 +57,7 @@ function BankingWithdrawal() {
     <div className="flex min-h-dvh justify-center bg-[#02061c]">
       <main className="relative flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-[#050a2a] text-white">
         <img
-          src={frameAsset.url}
+          src={frameAsset}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-fill"
@@ -87,7 +87,7 @@ function BankingWithdrawal() {
           {/* Balance */}
           <section className="mt-3 grid h-[82px] grid-cols-[auto_1px_minmax(0,1fr)] items-center gap-4 rounded-[22px] border border-white/15 bg-[#0a1036] px-5">
             <img
-              src={bankAsset.url}
+              src={bankAsset}
               alt=""
               width={1536}
               height={1024}

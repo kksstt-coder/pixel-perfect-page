@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Keep every image and other media file the app uses as a real file in the repository (e.g. `src/assets/`), imported directly; do not use CDN asset pointers (`.asset.json`). Why: the owner wants the GitHub repository to contain the whole site.
