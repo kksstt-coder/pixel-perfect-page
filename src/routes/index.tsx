@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Bitcoin, Check, ChevronLeft, ChevronRight, Headset } from "lucide-react";
 
@@ -106,14 +106,17 @@ function Index() {
             />
           </div>
 
-          <button
-            type="button"
-            className="mt-10 flex h-[52px] w-full items-center justify-center gap-3 rounded-full text-[19px] font-semibold text-[#0b0f2e]"
-            style={{ backgroundColor: GOLD }}
-          >
-            Continue
-            <ChevronRight className="h-6 w-6" strokeWidth={2.5} />
-          </button>
+          {method === "banking" ? (
+            <Link to="/banking" className="mt-10 flex h-[52px] w-full items-center justify-center gap-3 rounded-full text-[19px] font-semibold text-[#0b0f2e]" style={{ backgroundColor: GOLD }}>
+              Continue
+              <ChevronRight className="h-6 w-6" strokeWidth={2.5} />
+            </Link>
+          ) : (
+            <button type="button" className="mt-10 flex h-[52px] w-full items-center justify-center gap-3 rounded-full text-[19px] font-semibold text-[#0b0f2e]" style={{ backgroundColor: GOLD }}>
+              Continue
+              <ChevronRight className="h-6 w-6" strokeWidth={2.5} />
+            </button>
+          )}
         </div>
       </main>
     </div>
