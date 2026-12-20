@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
   Calculator,
-  Check,
   ChevronLeft,
   CircleDollarSign,
   Headset,
@@ -180,7 +179,6 @@ function CryptoWithdrawal() {
                             height={144}
                             className="h-6 w-6 shrink-0"
                           />
-                          {selected ? <Check className="h-4 w-4 shrink-0" strokeWidth={3} /> : null}
                           {n}
                         </button>
                       );
