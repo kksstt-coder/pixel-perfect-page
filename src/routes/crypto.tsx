@@ -16,6 +16,11 @@ import {
 
 import walletAsset from "@/assets/wallet.png.asset.json";
 import frameAsset from "@/assets/frame.png.asset.json";
+import trc20Asset from "@/assets/usdt-trc20.png.asset.json";
+import erc20Asset from "@/assets/usdt-erc20.png.asset.json";
+import bep20Asset from "@/assets/usdt-bep20.png.asset.json";
+import { QrScanner } from "@/components/QrScanner";
+import { extractWalletAddress } from "@/lib/wallet-qr";
 
 export const Route = createFileRoute("/crypto")({
   head: () => ({
@@ -44,12 +49,19 @@ const FEE = 2;
 const NETWORKS = ["TRC20", "ERC20", "BEP20"] as const;
 type Network = (typeof NETWORKS)[number];
 
+const NETWORK_LOGOS: Record<Network, string> = {
+  TRC20: trc20Asset.url,
+  ERC20: erc20Asset.url,
+  BEP20: bep20Asset.url,
+};
+
 const formatUsd = (value: number) => value.toLocaleString("en-US");
 
 function CryptoWithdrawal() {
   const [network, setNetwork] = useState<Network>("TRC20");
   const [address, setAddress] = useState("");
   const [amount, setAmount] = useState("");
+  const [scanning, setScanning] = useState(false);
 
   const amountValue = amount === "" ? 0 : Number(amount);
   const receive = Math.max(0, amountValue - FEE);
@@ -161,6 +173,13 @@ function CryptoWithdrawal() {
                             color: selected ? GOLD : "#ffffff",
                           }}
                         >
+                          <img
+                            src={NETWORK_LOGOS[n]}
+                            alt=""
+                            width={144}
+                            height={144}
+                            className="h-6 w-6 shrink-0"
+                          />
                           {selected ? <Check className="h-4 w-4 shrink-0" strokeWidth={3} /> : null}
                           {n}
                         </button>
@@ -175,7 +194,16 @@ function CryptoWithdrawal() {
                   value={address}
                   onChange={(v) => setAddress(v.trim())}
                   labelIcon={<Wallet className="h-6 w-6" />}
-                  trailing={<QrCode className="h-5 w-5 text-[#8f97c9]" />}
+                  trailing={
+                    <button
+                      type="button"
+                      onClick={() => setScanning(true)}
+                      aria-label="Scan QR code"
+                      className="-mr-2 flex h-8 w-8 items-center justify-center rounded-full text-[#8f97c9]"
+                    >
+                      <QrCode className="h-5 w-5" />
+                    </button>
+                  }
                 />
                 <Field
                   id="amount"
@@ -251,6 +279,15 @@ function CryptoWithdrawal() {
           </form>
         </div>
       </main>
+      {scanning ? (
+        <QrScanner
+          onClose={() => setScanning(false)}
+          onResult={(text) => {
+            setAddress(extractWalletAddress(text));
+            setScanning(false);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
