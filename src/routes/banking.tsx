@@ -39,10 +39,10 @@ export const Route = createFileRoute("/banking")({
 });
 
 const GOLD = "#f2c744";
-const BALANCE = 1250000;
-const FEE = 2000;
+const BALANCE = 1250;
+const FEE = 2;
 
-const formatMmk = (value: number) => value.toLocaleString("en-US");
+const formatUsd = (value: number) => value.toLocaleString("en-US");
 
 function BankingWithdrawal() {
   const [bankName, setBankName] = useState("");
@@ -100,7 +100,7 @@ function BankingWithdrawal() {
                 <span className="truncate">Available Balance</span>
               </p>
               <p className="mt-1 truncate text-[23px] font-semibold leading-none">
-                {formatMmk(BALANCE)} <span className="text-[18px]">MMK</span>
+                {formatUsd(BALANCE)} <span className="text-[18px]">USD</span>
               </p>
             </div>
           </section>
@@ -192,7 +192,7 @@ function BankingWithdrawal() {
                 <div className="min-w-0">
                   <p className="truncate text-[12.5px] text-[#a9b1d9]">Transaction Fee</p>
                   <p className="truncate text-[15px] font-medium" style={{ color: GOLD }}>
-                    {formatMmk(FEE)} MMK
+                    {formatUsd(FEE)} USD
                   </p>
                 </div>
               </div>
@@ -207,7 +207,7 @@ function BankingWithdrawal() {
                     data-testid="receive-amount"
                     className="truncate text-[15px] font-semibold text-[#1fd67c]"
                   >
-                    {formatMmk(receive)} MMK
+                    {formatUsd(receive)} USD
                   </p>
                 </div>
               </div>
