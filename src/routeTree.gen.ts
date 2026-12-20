@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BankingRouteImport } from './routes/banking'
+import { Route as CryptoRouteImport } from './routes/crypto'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const BankingRoute = BankingRouteImport.update({
   path: '/banking',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CryptoRoute = CryptoRouteImport.update({
+  id: '/crypto',
+  path: '/crypto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/banking': typeof BankingRoute
+  '/crypto': typeof CryptoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/banking': typeof BankingRoute
+  '/crypto': typeof CryptoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/banking': typeof BankingRoute
+  '/crypto': typeof CryptoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/banking'
+  fullPaths: '/' | '/banking' | '/crypto'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/banking'
-  id: '__root__' | '/' | '/banking'
+  to: '/' | '/banking' | '/crypto'
+  id: '__root__' | '/' | '/banking' | '/crypto'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BankingRoute: typeof BankingRoute
+  CryptoRoute: typeof CryptoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BankingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/crypto': {
+      id: '/crypto'
+      path: '/crypto'
+      fullPath: '/crypto'
+      preLoaderRoute: typeof CryptoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BankingRoute: BankingRoute,
+  CryptoRoute: CryptoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

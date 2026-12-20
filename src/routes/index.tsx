@@ -106,17 +106,14 @@ function Index() {
             />
           </div>
 
-          {method === "banking" ? (
-            <Link to="/banking" className="mt-10 flex h-[52px] w-full items-center justify-center gap-3 rounded-full text-[19px] font-semibold text-[#0b0f2e]" style={{ backgroundColor: GOLD }}>
-              Continue
-              <ChevronRight className="h-6 w-6" strokeWidth={2.5} />
-            </Link>
-          ) : (
-            <button type="button" className="mt-10 flex h-[52px] w-full items-center justify-center gap-3 rounded-full text-[19px] font-semibold text-[#0b0f2e]" style={{ backgroundColor: GOLD }}>
-              Continue
-              <ChevronRight className="h-6 w-6" strokeWidth={2.5} />
-            </button>
-          )}
+          <Link
+            to={method === "banking" ? "/banking" : "/crypto"}
+            className="mt-10 flex h-[52px] w-full items-center justify-center gap-3 rounded-full text-[19px] font-semibold text-[#0b0f2e]"
+            style={{ backgroundColor: GOLD }}
+          >
+            Continue
+            <ChevronRight className="h-6 w-6" strokeWidth={2.5} />
+          </Link>
         </div>
       </main>
     </div>
