@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# Pixel-Perfect Page
+
+နမူနာပုံမှာပြထားသလို page တည်ဆောက်ပါ။ ui ပဲ အရင်တစ်ပုံစံတည်း fitting ကျကျ တည်ဆောက်ပါ။ glow effect တွေ effect တွေ ကို့ဘာသာကိုမထည့်ပါနဲ့။ ပေးထားတဲ့ asset တွေကိုပဲသုံးပြီးတည်ဆောက်ပါ
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4abb68ac-7577-4b71-a8f8-b637599dac30).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
